@@ -311,8 +311,15 @@ export function HeroScroll() {
         <motion.div
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[min(90vw,48vw)]"
           initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          animate={{
+            opacity: showEndContent ? 0 : 1,
+            scale: showEndContent ? 0.98 : 1,
+          }}
+          transition={{
+            duration: showEndContent ? 0.35 : 0.8,
+            delay: showEndContent ? 0 : 0.5,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
           <Image
             src="/stardour-logo.png"
@@ -345,33 +352,38 @@ export function HeroScroll() {
       </div>
       {showEndContent && (
         <motion.div
-          className="absolute inset-0 z-[3] flex flex-col items-center justify-center gap-6 sm:gap-8 px-4 bg-black/40 backdrop-blur-[2px] pointer-events-none"
+          className="absolute inset-0 z-[3] flex flex-col items-center justify-center gap-8 sm:gap-10 px-4 bg-black/40 backdrop-blur-[2px] pointer-events-none"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <motion.div
-            className="pointer-events-auto"
-            initial={{ opacity: 0, y: 12 }}
+          <motion.p
+            className="font-bai font-semibold text-white text-center text-xl sm:text-2xl md:text-3xl tracking-tight pointer-events-none animate-subtle-pulse"
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.5 }}
+            transition={{
+              duration: 0.7,
+              delay: 0.12,
+              ease: [0.25, 0.1, 0.25, 1],
+            }}
           >
+            The Lucas OTV is coming soon!
+          </motion.p>
+          <motion.div
+            className="flex flex-col items-center gap-3 pointer-events-auto"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.32,
+              ease: [0.25, 0.1, 0.25, 1],
+            }}
+          >
+            <p className="font-inter text-white/90 text-center text-base sm:text-lg">
+              Talk to us
+            </p>
             <MailPill />
-          </motion.div>
-          <motion.div
-            className="w-full max-w-[min(90vw,560px)] aspect-video rounded-lg overflow-hidden pointer-events-auto"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.5 }}
-          >
-            <iframe
-              src="https://www.youtube.com/embed/EqG-AxyR6ms?rel=0"
-              title="STARDOUR on YouTube"
-              className="w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
           </motion.div>
         </motion.div>
       )}

@@ -75,3 +75,17 @@ body {
   font-family: var(--font-bai), system-ui, sans-serif;
 }
 
+@keyframes subtle-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 4s ease-in-out 0.9s infinite;
+}
+
